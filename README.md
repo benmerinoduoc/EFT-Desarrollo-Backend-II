@@ -4,15 +4,16 @@ API REST desarrollada con **Spring Boot 3.3.6** y **Java 17** para la gestión i
 
 ## Tecnologías utilizadas
 - **Java 17** y **Spring Boot 3.3.6** (Web, Data JPA, Security, HATEOAS)
+- **JWT (`jjwt 0.12.6`)** para autenticación stateless basada en tokens
 - **SpringDoc OpenAPI 2.6.0** (Swagger UI y especificación `/v3/api-docs`)
 - **Base de datos:** MySQL (`petsalud_db`) y **H2** en memoria (perfil `dev`)
 - **Pruebas y cobertura:** JUnit 5, Spring Security Test y **JaCoCo**
 
 ## Módulos principales
-- **Usuarios y Roles:** Registro y gestión de cuentas (`CLIENTE`, `VETERINARIO`, `ADMIN`) con autenticación HTTP Basic y contraseñas cifradas con BCrypt.
+- **Usuarios y Roles:** Registro y gestión de cuentas (`CLIENTE`, `VETERINARIO`, `ADMIN`) con autenticación **JWT** (`POST /api/login`) y HTTP Basic, contraseñas cifradas con BCrypt y ocultas en respuestas JSON (`WRITE_ONLY`).
 - **Mascotas:** Registro y consulta de mascotas asociadas a sus propietarios.
-- **Citas:** Agendamiento, cambio de estado, cancelación y consulta por mascota, veterinario o rango de fechas.
-- **Expedientes Médicos:** Registro y consulta del historial clínico de las mascotas.
+- **Citas:** Agendamiento, listado general (`GET /api/citas`), cambio de estado, cancelación y consulta por mascota, veterinario o rango de fechas.
+- **Expedientes Médicos:** Registro y consulta general (`GET /api/expedientes`) y por mascota del historial clínico.
 - **Productos y Ventas:** Administración de catálogo, control de stock y registro de ventas.
 - **Recompensas y Notificaciones:** Gestión de puntos de lealtad y avisos a usuarios.
 

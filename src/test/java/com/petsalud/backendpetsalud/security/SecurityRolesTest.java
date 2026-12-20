@@ -19,7 +19,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest({ExpedienteMedicoController.class, UsuarioController.class})
-@Import(SecurityConfig.class)
+@Import({SecurityConfig.class, JwtAuthenticationFilter.class})
 class SecurityRolesTest {
 
     @Autowired
@@ -33,6 +33,9 @@ class SecurityRolesTest {
 
     @MockBean
     private UsuarioDetailsService usuarioDetailsService;
+
+    @MockBean
+    private JwtService jwtService;
 
     @Test
     void accederExpedienteSinAutenticacion_Retorna401() throws Exception {
